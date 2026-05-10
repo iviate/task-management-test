@@ -1,0 +1,18 @@
+import { Controller, Get } from '@nestjs/common';
+import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { HealthCheckResponse, HealthService } from './health.service';
+
+@ApiTags('health')
+@Controller('health')
+export class HealthController {
+  constructor(private readonly healthService: HealthService) {}
+
+  @Get()
+  @ApiOperation({
+    summary: 'Check application health',
+    description: 'Returns application uptime and database connectivity status',
+  })
+  check(): Promise<HealthCheckResponse> {
+    return this.healthService.check();
+  }
+}
